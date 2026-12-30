@@ -113,11 +113,13 @@ jobs:
       - name: Mypy strict type checking
         run: uv run --locked mypy --strict app
 
-      # Apply and verify migrations on this job's disposable PostgreSQL instance.
+      # STEP 8: Apply migrations on this job's disposable PostgreSQL instance.
+      # Then fail if a model changed without a matching migration.
       - name: Verify database migrations
         run: |
           uv run --locked alembic upgrade head
           uv run --locked alembic current --check-heads
+          uv run --locked alembic check
 
       # STEP 9: Run all automated tests, including real database tests.
       # Require at least 80 percent application code coverage.

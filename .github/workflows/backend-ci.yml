@@ -1,0 +1,130 @@
+# Give this automated workflow a recognizable name.
+name: Backend CI
+
+# Decide when GitHub should run our automated checks.
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  # Allow us to start the workflow manually from GitHub.
+  workflow_dispatch:
+
+# Give this workflow permission to read our repository only.
+# It does not need permission to change our source code.
+permissions:
+  contents: read
+
+# Cancel an older run when newer code arrives on the same branch.
+# This prevents GitHub from wasting time testing outdated changes.
+concurrency:
+  group: backend-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# List the work that GitHub needs to perform.
+jobs:
+  backend-checks:
+    name: Backend Quality Checks
+
+    # Give our tests a temporary Linux computer.
+    runs-on: ubuntu-latest
+
+    # Stop the workflow if something takes unusually long.
+    timeout-minutes: 15
+
+    # Run terminal commands inside our Python backend folder.
+    defaults:
+      run:
+        working-directory: backend
+
+    # Prepare temporary settings for automated testing.
+    # These are disposable test credentials, not real secrets.
+    env:
+      APP_NAME: Mihrab API
+      APP_VERSION: "0.1.0"
+      APP_ENVIRONMENT: testing
+      DEBUG: "false"
+
+      DATABASE_URL: postgresql+asyncpg://mihrab:ci_test_password@127.0.0.1:5432/mihrab
+
+      # Tell Pytest to include our real database tests.
+      MIHRAB_RUN_DB_TESTS: "1"
+
+    # Start a temporary PostgreSQL database for the tests.
+    services:
+      postgres:
+        image: postgres:17-alpine
+
+        env:
+          POSTGRES_DB: mihrab
+          POSTGRES_USER: mihrab
+          POSTGRES_PASSWORD: ci_test_password
+
+        # Connect the temporary computer to PostgreSQL.
+        ports:
+          - 5432:5432
+
+        # Make sure PostgreSQL is ready before running our tests.
+        options: >-
+          --health-cmd "pg_isready -U mihrab -d mihrab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      # STEP 1: Download our source code from GitHub.
+      - name: Checkout source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # STEP 2: Install the same uv version used on our Mac.
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.9"
+
+          # Remember downloaded packages to speed up future runs.
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      # STEP 3: Install our selected Python version.
+      - name: Install Python
+        run: uv python install 3.13
+
+      # STEP 4: Install the exact dependencies in uv.lock.
+      # Do not silently change package versions during testing.
+      - name: Install backend dependencies
+        run: uv sync --locked --dev
+
+      # STEP 5: Check for coding mistakes and incorrect imports.
+      - name: Ruff linting
+        run: uv run --locked ruff check app tests
+
+      # STEP 6: Make sure our code follows consistent formatting.
+      - name: Ruff formatting
+        run: uv run --locked ruff format --check app tests
+
+      # STEP 7: Make sure our Python data types are correct.
+      - name: Mypy strict type checking
+        run: uv run --locked mypy --strict app
+
+      # Apply and verify migrations on this job's disposable PostgreSQL instance.
+      - name: Verify database migrations
+        run: |
+          uv run --locked alembic upgrade head
+          uv run --locked alembic current --check-heads
+
+      # STEP 9: Run all automated tests, including real database tests.
+      # Require at least 80 percent application code coverage.
+      - name: Run backend automated tests
+        run: >
+          uv run --locked pytest
+          --cov=app
+          --cov-report=term-missing
+          --cov-fail-under=80
+          -v

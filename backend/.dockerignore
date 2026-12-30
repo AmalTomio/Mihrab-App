@@ -1,0 +1,36 @@
+# Do not copy private settings into the Docker image.
+.env
+.env.*
+!.env.example
+
+# Do not copy Python packages installed on our Mac.
+# The Linux container needs its own Python packages.
+.venv/
+venv/
+env/
+
+# Ignore temporary Python files.
+__pycache__/
+*.py[cod]
+
+# Ignore testing and code quality caches.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Ignore development files that the server does not need.
+tests/
+.git/
+.vscode/
+.idea/
+
+# Ignore macOS system files.
+.DS_Store
+
+# Ignore local logs and databases.
+*.log
+*.db
+*.sqlite
+*.sqlite3

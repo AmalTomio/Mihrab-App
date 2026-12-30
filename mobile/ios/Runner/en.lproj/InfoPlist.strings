@@ -1,0 +1,2 @@
+/* Permission text shown by iOS. It follows the iPhone language, not the in-app language. */
+"NSLocationWhenInUseUsageDescription" = "Mihrab uses your location to find accurate prayer times, determine the Qibla direction and discover nearby mosques.";

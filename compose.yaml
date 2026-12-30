@@ -1,0 +1,95 @@
+# List the services needed by Mihrab.
+services:
+  # This service stores our shared application information.
+  postgres:
+    image: postgres:17-alpine
+    container_name: mihrab-postgres
+    restart: unless-stopped
+
+    # Read private database settings from the environment file.
+    env_file:
+      - ./backend/.env
+
+    # Allow our Mac to connect to PostgreSQL.
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    # Keep our database information when containers are replaced.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    # Regularly check whether PostgreSQL is accepting connections.
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # This service runs our Python FastAPI application.
+  backend:
+    # Only start this container when we request Docker backend mode.
+    profiles:
+      - fullstack
+
+    # Build our backend using the Dockerfile inside backend/.
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: mihrab-backend
+
+    # Restart the application if it stops unexpectedly.
+    restart: unless-stopped
+
+    # Load our private application settings.
+    env_file:
+      - ./backend/.env
+
+    # Replace the database address with the internal Docker address.
+    environment:
+      DATABASE_URL: "${DOCKER_DATABASE_URL:?Set DOCKER_DATABASE_URL in backend/.env}"
+
+    # Wait until PostgreSQL is ready before starting FastAPI.
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    # Allow Flutter to reach this backend through port 8011.
+    ports:
+      - "127.0.0.1:8011:8000"
+
+    # Share our source code with the container.
+    # This allows code changes without rebuilding the entire image.
+    volumes:
+      - ./backend/app:/app/app:ro
+
+    # Restart the Python server whenever our source code changes.
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+      - --reload
+      - --reload-dir
+      - /app/app
+
+    # Ask FastAPI whether its application process is working.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5).close()"
+      interval: 15s
+      timeout: 8s
+      retries: 3
+      start_period: 10s
+
+# Keep PostgreSQL information in permanent Docker storage.
+volumes:
+  postgres_data:

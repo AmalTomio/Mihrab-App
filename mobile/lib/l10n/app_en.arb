@@ -1,0 +1,710 @@
+{
+  "@@locale": "en",
+  "tabPrayer": "Prayer",
+  "tabNearby": "Nearby",
+  "tabTracker": "Tracker",
+  "settingsTitle": "Settings",
+  "settingsPreferences": "Preferences",
+  "settingsLocation": "Location",
+  "locationChoose": "Choose",
+  "settingsLanguage": "Language",
+  "languageFooter": "The whole app uses this language.",
+  "settingsTimeFormat": "Time format",
+  "timeFormatSystem": "System",
+  "timeFormat12": "12-hour",
+  "timeFormat24": "24-hour",
+  "timeFormatFooter": "System follows your iPhone setting.",
+  "settingsAppearance": "Appearance",
+  "appearanceSystem": "System",
+  "appearanceLight": "Light",
+  "appearanceDark": "Dark",
+  "appearanceFooter": "System matches your iPhone appearance.",
+  "appearanceSaveFailed": "Couldn’t save appearance. Try again.",
+  "appearanceLoadFailed": "Couldn’t load appearance. Choose a setting to save it again.",
+  "settingsAlerts": "Alerts and feedback",
+  "settingsReminders": "Prayer reminders",
+  "stateOn": "On",
+  "stateOff": "Off",
+  "settingsLiveActivities": "Live Activities",
+  "liveActivitiesFooter": "Shows the next prayer on your Lock Screen during the final hour before it.",
+  "liveActivitiesUnsupported": "Live Activities are not available on this device. They need iOS 16.2 or later.",
+  "liveActivitiesBlocked": "Live Activities are turned off for Mihrab in iOS Settings. Allow them there, then return here.",
+  "settingsHaptics": "Haptic feedback",
+  "settingsAbout": "About",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutSources": "Data sources",
+  "aboutJakim": "Malaysia: official JAKIM timetables, provided through Waktu Solat.",
+  "aboutMuis": "Singapore: MUIS timetable via data.gov.sg, under the Singapore Open Data Licence.",
+  "aboutOsm": "Nearby places: © OpenStreetMap contributors, available under the ODbL.",
+  "onboardingSkip": "Skip",
+  "onboardingContinue": "Continue",
+  "onboardingStart": "Get started",
+  "welcomeTitle": "Mihrab",
+  "welcomeTagline": "Closer to every prayer.",
+  "welcomeBody": "Prayer times, Qibla and your prayer tracker. No account needed.",
+  "welcomePrivacy": "Your journal stays on this device. There are no analytics and no background location tracking.",
+  "onboardingLocationTitle": "Your location",
+  "onboardingLocationBody": "Mihrab reads your location only while the app is open, to find your prayer zone. You can also choose it yourself.",
+  "onboardingLocationAuto": "Use automatic location (recommended)",
+  "onboardingLocationManual": "Choose manually",
+  "onboardingLocationWorking": "Checking location…",
+  "onboardingLocationDone": "Prayer location: {name}",
+  "@onboardingLocationDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingLocationDenied": "Location access was not allowed, so no prayer location is set. Choose one manually to see prayer times.",
+  "onboardingLocationFailed": "Mihrab could not confirm your location, so no prayer location is set. Choose one manually.",
+  "onboardingAppearanceTitle": "Appearance",
+  "onboardingAppearanceBody": "Choose how Mihrab looks. You can change this later in Settings.",
+  "notificationPermissionTitle": "Allow notifications?",
+  "notificationPermissionBody": "Mihrab needs notification permission to remind you about prayers. Only the reminders you switch on are sent, and they are scheduled on this device.",
+  "notificationPermissionNotNow": "Not now",
+  "notificationPermissionContinue": "Continue",
+  "dismiss": "Dismiss",
+  "onboardingStepSemantics": "Step {current} of {total}, {name}",
+  "@onboardingStepSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepWelcome": "Welcome",
+  "stepLocation": "Location",
+  "stepAppearance": "Appearance",
+  "onboardingBack": "Back",
+  "onboardingOpenSettings": "Open Settings",
+  "onboardingNotNow": "Not now",
+  "commonToday": "Today",
+  "commonCancel": "Cancel",
+  "commonDone": "Done",
+  "commonRetry": "Retry",
+  "commonTryAgain": "Try again",
+  "commonPreviousDay": "Previous day",
+  "commonNextDay": "Next day",
+  "prayerFajr": "Fajr",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "prayerImsak": "Imsak",
+  "prayerSyuruk": "Syuruk",
+  "prayerDhuha": "Dhuha",
+  "prayerLoading": "Loading schedule…",
+  "prayerChooseLocation": "Choose a location",
+  "prayerChooseLocationAction": "Choose location",
+  "prayerUnsupported": "Timetable unavailable here",
+  "prayerScheduleUnavailable": "Schedule unavailable",
+  "prayerTomorrow": "Tomorrow",
+  "prayerNextUnavailable": "Next prayer unavailable",
+  "prayerNoTimetableToday": "No official timetable is saved for today.",
+  "prayerNextDayMissing": "The next official day is not available yet.",
+  "prayerCountdown": "Countdown",
+  "prayerCountdownUnavailable": "unavailable",
+  "prayerNextHeading": "Next prayer",
+  "prayerDailyHeading": "Daily prayers",
+  "prayerAdditionalTimes": "Additional prayer times",
+  "prayerOpenCalendar": "Open calendar",
+  "prayerTagNext": "Next",
+  "prayerTagNow": "Now",
+  "prayerTimeUnavailable": "Time unavailable",
+  "prayerSemanticsNext": "{prayer}, next prayer",
+  "@prayerSemanticsNext": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerSemanticsCurrent": "{prayer}, current prayer",
+  "@prayerSemanticsCurrent": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerNotProvided": "Not provided",
+  "prayerNotProvidedSemantics": "Not provided by the official timetable",
+  "prayerLastThird": "Last third of the night",
+  "prayerUnavailable": "Unavailable",
+  "prayerLastThirdSemantics": "Unavailable, next day timetable missing",
+  "prayerCalculated": "Calculated",
+  "prayerSupplementNote": "Imsak is a precaution and does not mark the start of fasting. The last third is calculated from Maghrib to the next Fajr.",
+  "prayerSourceSaved": "{authority} · saved {date}",
+  "@prayerSourceSaved": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerStale": "The provider marked this copy as out of date.",
+  "prayerIncomplete": "The official timetable is incomplete for this year.",
+  "prayerNoTimetableDate": "No official timetable is saved for this date.",
+  "prayerShowingSaved": "{message} Showing the saved timetable.",
+  "@prayerShowingSaved": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "authorityJakim": "JAKIM official timetable",
+  "authorityMuis": "MUIS official timetable",
+  "authorityOther": "{authority} timetable",
+  "@authorityOther": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      }
+    }
+  },
+  "issueNotPublished": "The official timetable for this year is not published yet.",
+  "issueOffline": "You appear to be offline, so Mihrab could not check for updates.",
+  "issueUnavailable": "The timetable service is temporarily unavailable.",
+  "issueInvalid": "The timetable update could not be verified and was not used.",
+  "issueStorage": "The timetable could not be saved on this device.",
+  "hijriYearSuffix": "AH",
+  "hijriMonth1": "Muharram",
+  "hijriMonth2": "Safar",
+  "hijriMonth3": "Rabiʻ al-awwal",
+  "hijriMonth4": "Rabiʻ al-thani",
+  "hijriMonth5": "Jumada al-awwal",
+  "hijriMonth6": "Jumada al-thani",
+  "hijriMonth7": "Rajab",
+  "hijriMonth8": "Shaʻban",
+  "hijriMonth9": "Ramadan",
+  "hijriMonth10": "Shawwal",
+  "hijriMonth11": "Dhu al-Qadah",
+  "hijriMonth12": "Dhu al-Hijjah",
+  "calendarTitle": "Calendar",
+  "calendarEmpty": "No official timetable is saved for this location yet.",
+  "calendarPreviousMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarDimmedNote": "Dimmed days have no official timetable saved on this device.",
+  "calendarTodaySemantics": "today",
+  "calendarNoTimetableSemantics": "no official timetable",
+  "qiblaTitle": "Qibla",
+  "qiblaDirectionUnavailable": "Direction unavailable",
+  "qiblaAllowLocation": "Allow location",
+  "qiblaGuideOnly": "A guide only. Confirm the direction with your local mosque if in doubt.",
+  "qiblaAligned": "Aligned",
+  "qiblaLocating": "Finding your location…",
+  "qiblaPermissionDenied": "Location is off for Mihrab, so Qibla cannot be calculated.",
+  "qiblaPermissionRestricted": "Location is blocked. Enable it in iOS Settings > Privacy & Security > Location Services > Mihrab.",
+  "qiblaServicesDisabled": "Location Services are turned off. Turn them on in iOS Settings.",
+  "qiblaPositionUnavailable": "Qibla direction is undefined or your position is unavailable.",
+  "qiblaApproximate": "Your location is approximate, so the direction may be slightly off.",
+  "qiblaNoCompass": "No compass sensor available on this device, so there is no live arrow.",
+  "qiblaCompassNeedsLocation": "Compass needs location access in iOS Settings.",
+  "qiblaCompassUnavailable": "Qibla direction unavailable",
+  "qiblaCompassCaption": "Qibla {caption}",
+  "@qiblaCompassCaption": {
+    "placeholders": {
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCompassAvailable": "Qibla direction available",
+  "qiblaNoDirection": "No direction",
+  "qiblaHeadingInvalid": "True north is not available yet, so the live arrow is off. Wave your phone in a figure 8 and keep Location on.",
+  "qiblaOpenSettings": "Open Settings",
+  "qiblaMiniNotLive": "Not live",
+  "prayerLayoutGrid": "Grid layout",
+  "prayerLayoutList": "List layout",
+  "prayerRemindersTile": "Reminders",
+  "prayerRemindersSemantics": "Prayer reminders, {state}",
+  "@prayerRemindersSemantics": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyLocating": "Finding your location",
+  "nearbySearching": "Searching for mosques and surau",
+  "nearbyEmptyTitle": "No mosques or surau found",
+  "nearbyEmptyBody": "We searched up to 25 km. OpenStreetMap coverage may be incomplete, so this does not mean none exist.",
+  "nearbySearchAgain": "Search again",
+  "nearbyIdleTitle": "Find mosques and surau near you",
+  "nearbyIdleBody": "Your current coordinates are sent once to the Mihrab server and to OpenStreetMap Overpass to find places. Mihrab does not track you in the background.",
+  "nearbySearch": "Search nearby",
+  "nearbyPermissionDeniedTitle": "Location permission needed",
+  "nearbyPermissionDeniedBody": "Allow location while using Mihrab to find mosques near you.",
+  "nearbyForeverTitle": "Location access is off",
+  "nearbyForeverBody": "Turn on Location for Mihrab in Settings, then try again.",
+  "nearbyServicesTitle": "Location Services are off",
+  "nearbyServicesBody": "Turn on Location Services in Settings, then try again.",
+  "nearbyTimeoutTitle": "Could not get your location",
+  "nearbyTimeoutBody": "The device took too long. Try again with a clearer view of the sky.",
+  "nearbyUnavailableTitle": "Location unavailable",
+  "nearbyUnavailableBody": "Your location could not be read. Try again.",
+  "nearbyOfflineTitle": "Cannot reach Mihrab",
+  "nearbyOfflineBody": "Check your connection and try again.",
+  "nearbyBusyTitle": "Search temporarily unavailable",
+  "nearbyBusyBody": "The map data service is busy. Wait a moment and retry.",
+  "nearbyInvalidTitle": "Unexpected server answer",
+  "nearbyInvalidBody": "The server sent data Mihrab cannot read. Try again later.",
+  "nearbyCountOne": "{count} place within {radius}",
+  "@nearbyCountOne": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyCountMany": "{count} places within {radius}",
+  "@nearbyCountMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyStraightLineNote": "Distances are straight-line. Routing unavailable.",
+  "nearbyCapped": " List is capped; more may exist.",
+  "nearbyApproximate": "Approximate location is on, so results may be less accurate.",
+  "nearbyAttributionSemantics": "{text}. Opens copyright page.",
+  "@nearbyAttributionSemantics": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyMap": "Map",
+  "nearbyList": "List",
+  "nearbyDragResize": "Drag to resize results",
+  "nearbyUnnamed": "Unnamed mosque/surau",
+  "nearbyStraightLine": "{distance} straight-line",
+  "@nearbyStraightLine": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyDirections": "Directions",
+  "nearbyDirectionsTo": "Directions to {name}",
+  "@nearbyDirectionsTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyOpenDirectionsIn": "Open directions in",
+  "locationTitle": "Prayer location",
+  "locationSelected": "Selected location",
+  "locationAutomatic": "Automatic location",
+  "locationAutomaticFooter": "For Malaysia, Mihrab shares your coordinates with Waktu Solat to find your prayer zone.",
+  "locationUseAutomatic": "Use automatic location",
+  "locationReplacesManual": "Replaces your manual choice",
+  "locationChecking": "Checking location…",
+  "locationRefresh": "Refresh location",
+  "locationChooseManually": "Choose manually",
+  "locationMalaysia": "Malaysia",
+  "locationPrayerZones": "Prayer zones",
+  "locationSingapore": "Singapore",
+  "locationNational": "National timetable",
+  "locationMalaysianZones": "Malaysian prayer zones",
+  "locationLoadingZones": "Loading prayer zones",
+  "locationZonesUnavailable": "Prayer zones unavailable",
+  "locationCheckConnection": "Check your connection and retry.",
+  "locationFindZone": "Find a zone or area",
+  "locationNoMatch": "No matching zones",
+  "locationMatching": "Matching zones",
+  "locationUnavailable": "Location unavailable",
+  "locationLastKnown": "Last known",
+  "locationManual": "Manual",
+  "locationChoosePrompt": "Choose location",
+  "locationTimetableUnavailableHere": "Prayer timetable unavailable here",
+  "issuePermissionDenied": "Location access is off. Tap Refresh location to allow it, or choose a prayer location below.",
+  "issuePermissionRestricted": "Allow location in iOS Settings, or choose a prayer location below.",
+  "issueServicesDisabled": "Location Services is off in iOS Settings.",
+  "issuePositionUnavailable": "Mihrab couldn’t determine your location. Try again or choose it below.",
+  "issueAmbiguous": "Mihrab couldn’t confirm your area. Turn on Precise Location or choose your prayer location below.",
+  "issueUnsupported": "Official timetables are available for Malaysia and Singapore.",
+  "issueLocationOffline": "Mihrab couldn’t contact the prayer zone service. Check your connection and try again.",
+  "issueProviderUnavailable": "The prayer zone service is temporarily unavailable.",
+  "issueProviderInvalid": "The prayer zone service returned an unusable result.",
+  "issueLocationStorage": "Mihrab couldn’t access the saved prayer location. Try again.",
+  "remindersTitle": "Reminders",
+  "remindersPermissionOff": "Notifications are turned off for Mihrab, so no reminders will be sent. Open iOS Settings > Notifications > Mihrab and allow notifications.",
+  "remindersWhen": "When",
+  "remindersWhenFooter": "Applies to the prayers switched on above. Reminders are planned for the next 7 days from your cached official timetable.",
+  "remindersAtTime": "At prayer time",
+  "remindersBefore": "Before prayer",
+  "remindersMinutesBefore": "Minutes before",
+  "remindersSound": "Play sound",
+  "remindersFriday": "Friday",
+  "remindersFridayFooter": "Reminds you 30 minutes before Dhuhr on Fridays (Jumu'ah).",
+  "remindersJumuah": "Jumu'ah reminder",
+  "remindersRamadan": "Ramadan",
+  "remindersRamadanFooter": "Only on days the official calendar marks as Ramadan. Sahur reminds you 30 minutes before Imsak (or Fajr when Imsak is not published); Iftar reminds you at Maghrib.",
+  "remindersSahur": "Sahur reminder",
+  "remindersIftar": "Iftar reminder",
+  "remindersKeepUpToDate": "Keep times up to date",
+  "remindersKeepFooter": "iOS cannot refresh Mihrab while it is closed. Opening the app downloads the latest official times and renews your reminders. These reminders invite you to open it. Delivery timing and sound are decided by iOS and are not guaranteed.",
+  "remindersDaily": "Daily reminder to open Mihrab",
+  "remindersTime": "Reminder time",
+  "remindersWarn": "Warn before times run out",
+  "notifAtTimeTitle": "{prayer}",
+  "@notifAtTimeTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAtTimeBody": "It is time for {prayer}.",
+  "@notifAtTimeBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBeforeTitle": "{prayer} soon",
+  "@notifBeforeTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBeforeBody": "{prayer} is in {minutes} minutes.",
+  "@notifBeforeBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifJumuahTitle": "Jumu'ah",
+  "notifJumuahBody": "Jumu'ah prayer is coming up. Dhuhr is in {minutes} minutes.",
+  "@notifJumuahBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifRefreshRequiredTitle": "Prayer times need a refresh",
+  "notifRefreshRequiredBody": "Open Mihrab to download the latest official prayer times and renew your reminders.",
+  "notifSahurTitle": "Sahur ends soon",
+  "notifSahurBody": "{label} is in {minutes} minutes.",
+  "@notifSahurBody": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifSahurFajrFallback": "Fajr (Imsak not provided)",
+  "notifIftarTitle": "Iftar",
+  "notifIftarBody": "It is time to break your fast (Maghrib).",
+  "notifDailyRefreshTitle": "Mihrab",
+  "notifDailyRefreshBody": "Open Mihrab to refresh prayer times and keep your reminders up to date.",
+  "liveAlertTitle": "{prayer} in 1 hour",
+  "@liveAlertTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "liveStaleLabel": "{prayer} time",
+  "@liveStaleLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDeveloper": "Debug",
+  "journalTitle": "Prayer Tracker",
+  "journalSegmentDaily": "Daily",
+  "journalSegmentQada": "Qada",
+  "journalSegmentFasting": "Fasting",
+  "journalSegmentsLabel": "Journal section",
+  "journalPrivacy": "Private to this device. Nothing is uploaded.",
+  "journalDailyHeading": "Prayers",
+  "journalDailyNote": "Only prayers you mark are recorded. A prayer without a record is not counted as missed.",
+  "journalRecorded": "Recorded",
+  "journalNotRecorded": "Not recorded",
+  "journalMarkDone": "Mark done",
+  "journalUndo": "Undo",
+  "journalRecentHeading": "Recent records",
+  "journalRecentEmpty": "No records yet.",
+  "journalRecentCount": "{count} of 5 recorded",
+  "@journalRecentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalQadaHeading": "Outstanding",
+  "journalQadaNote": "Your own ledger. It is separate from daily records and nothing is added automatically.",
+  "journalQadaSelect": "Choose a prayer, then a quantity.",
+  "journalQadaOwed": "Add owed",
+  "journalQadaCompleted": "Record made up",
+  "journalQadaQuantity": "Quantity",
+  "journalQadaHistory": "History",
+  "journalQadaHistoryEmpty": "No entries yet.",
+  "journalQadaReverse": "Reverse",
+  "journalQadaReversed": "Reversed",
+  "journalQadaReversal": "Reversal",
+  "journalQadaReverseTitle": "Reverse this entry?",
+  "journalQadaReverseBody": "A reversal row cancels this entry. It can only be done once and cannot be undone.",
+  "journalKindOwed": "Owed",
+  "journalKindCompleted": "Made up",
+  "journalQuantityDecrease": "Decrease quantity",
+  "journalQuantityIncrease": "Increase quantity",
+  "journalOutstandingSemantics": "{prayer}, {count} outstanding",
+  "@journalOutstandingSemantics": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalErrNotFound": "Entry not found.",
+  "journalErrReversalReverse": "A reversal cannot be reversed.",
+  "journalErrAlreadyReversed": "This entry was already reversed.",
+  "journalErrGeneric": "Something went wrong. Please try again.",
+  "journalErrQuantity": "Enter a quantity between 1 and {max}.",
+  "@journalErrQuantity": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "journalErrNegative": "That would make the outstanding total negative.",
+  "journalFastingHeading": "Fasting record",
+  "journalFastingNote": "Choose what you did on this date. Mihrab does not decide whether a fast was required.",
+  "journalStatusUnrecorded": "Not recorded",
+  "journalStatusCompleted": "Fasted",
+  "journalStatusNotFasted": "Did not fast",
+  "journalStatusExempted": "Exempted",
+  "journalFastingHistory": "Fasting history",
+  "journalFastingHistoryEmpty": "No fasting records yet.",
+  "journalHijriOfficial": "Official Hijri date: {date} ({source})",
+  "@journalHijriOfficial": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "journalHijriNone": "No official Hijri date for this day.",
+  "journalRamadanNoTimetable": "Choose a location to see official Hijri dates. You can still record fasting by date.",
+  "journalRamadanUnavailable": "The official Hijri calendar is unavailable for this region, so Mihrab cannot tell when Ramadan starts. You can still record fasting by Gregorian date.",
+  "journalRamadanNone": "The saved official timetable has no Ramadan dates.",
+  "journalRamadanToday": "Ramadan, day {day} (official {date})",
+  "@journalRamadanToday": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "journalRamadanUpcoming": "Official Ramadan dates in your saved timetable: {first} to {last} ({count} days).",
+  "@journalRamadanUpcoming": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalSahurImsak": "Sahur ends (Imsak)",
+  "journalSahurFajr": "Sahur ends (Fajr, Imsak not provided)",
+  "journalIftar": "Iftar (Maghrib)",
+  "countdownLessThanMinute": "less than a minute",
+  "countdownHours": "{count, plural, =1{{count} hour} other{{count} hours}}",
+  "@countdownHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownMinutes": "{count, plural, =1{{count} minute} other{{count} minutes}}",
+  "@countdownMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hijriCalculatedMarker": "Calculated",
+  "hijriCalculatedSemantics": "{date}, calculated by AlAdhan (Umm al-Qura), may differ from the official date",
+  "@hijriCalculatedSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hijriOfficialSemantics": "{date}, official",
+  "@hijriOfficialSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarHijriNote": "Small numbers are Hijri days. A leading ≈ means calculated by AlAdhan (Umm al-Qura), which may differ from the official date.",
+  "headerHijriUnavailable": "Hijri date unavailable",
+  "headerHijriUnavailableSource": "Hijri date unavailable ({source})",
+  "@headerHijriUnavailableSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "headerSavedChip": "Saved {date}",
+  "@headerSavedChip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "locationAuto": "Auto",
+  "locationNationalShort": "National",
+  "prayerRakaat": "{count} rakaat",
+  "@prayerRakaat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsGeneral": "General",
+  "settingsPrayerAlerts": "Prayer & Alerts",
+  "settingsTools": "Tools",
+  "settingsToolsQibla": "Qibla compass",
+  "journalQadaTotal": "Total outstanding",
+  "journalQadaTotalNone": "Nothing outstanding",
+  "journalQadaTotalSummary": "{count, plural, =1{1 prayer to make up} other{{count} prayers to make up}}",
+  "@journalQadaTotalSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalFastingToday": "Fasting record",
+  "journalRamadanHeading": "Ramadan",
+  "journalDailySummaryHint": "Tap a prayer below to record it.",
+  "debugSystemStatus": "System Status",
+  "debugBackend": "Backend",
+  "debugDatabase": "Database",
+  "debugOnline": "Online",
+  "debugConnected": "Connected",
+  "debugUnavailable": "Unavailable",
+  "debugRefreshStatus": "Refresh Status",
+  "debugRefreshing": "Refreshing…",
+  "debugTryAgain": "Try Again",
+  "debugCheckFailed": "Unable to complete the backend check.",
+  "debugChecking": "Checking backend status",
+  "qiblaTurnRight": "Turn right",
+  "qiblaTurnLeft": "Turn left",
+  "qiblaCalibrate": "Calibrate compass",
+  "qiblaHeadingUnavailable": "Heading unavailable",
+  "qiblaNorthUpPreview": "North-up preview",
+  "qiblaMiniCalibrate": "Calibrate",
+  "qiblaCompassAligned": "Qibla aligned",
+  "qiblaAccuracyGood": "Compass accuracy: good",
+  "qiblaAccuracyFair": "Compass accuracy: fair. Wave your phone in a figure 8 to calibrate.",
+  "qiblaAccuracyPoor": "Compass accuracy: low. Move away from metal, magnets and electronics, then wave your phone in a figure 8. Alignment is paused.",
+  "journalDailyProgress": "{count} of 5 prayed",
+  "@journalDailyProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journalStatusPrayed": "Prayed",
+  "journalUndoTitle": "Remove this record?",
+  "journalUndoBody": "{prayer} will go back to not recorded.",
+  "@journalUndoBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "journalUndoConfirm": "Remove record",
+  "journalMarkPrayedHint": "Double tap to mark as prayed",
+  "journalUndoHint": "Double tap to remove this record",
+  "journalFastingSummary": "Fasted {fasted} · Did not fast {notFasted} · Exempted {exempted}",
+  "@journalFastingSummary": {
+    "placeholders": {
+      "fasted": {
+        "type": "int"
+      },
+      "notFasted": {
+        "type": "int"
+      },
+      "exempted": {
+        "type": "int"
+      }
+    }
+  },
+  "journalQadaActionsHeading": "Add or record"
+}

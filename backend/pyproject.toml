@@ -1,0 +1,56 @@
+[project]
+name = "mihrab-backend"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.166.0",
+    "httpx>=0.29.0",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+# Configure the Python type checker.
+[tool.mypy]
+
+# Tell mypy which Python version our application uses.
+python_version = "3.13"
+
+# Ask mypy to carefully check our code for type mistakes.
+strict = true
+
+# Teach mypy how Pydantic models and settings work.
+plugins = ["pydantic.mypy"]
+
+
+# Configure the Pydantic plugin for mypy.
+[tool.pydantic-mypy]
+
+# Check that values passed into Pydantic models
+# have the correct data types.
+init_typed = true
+
+# Warn us when we pass unexpected information into a model.
+init_forbid_extra = true
+
+# Warn us about aliases that make type checking difficult.
+warn_required_dynamic_aliases = true
+
+# Tell Pytest where to find our automated tests.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Allow our tests to import files from the backend folder.
+pythonpath = ["."]

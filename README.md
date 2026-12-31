@@ -81,7 +81,7 @@ In the final hour before a prayer, the Lock Screen and the Dynamic Island show a
 
 ### Nearby mosques and surau
 
-Lists the mosques and surau within 5 km of you from OpenStreetMap, and widens the search to 10 km, then 25 km, when there are none. Results are sorted by straight-line distance and carry the OpenStreetMap attribution. Open any place in Apple Maps, Google Maps or Waze.
+Lists the mosques and surau within 3 km of you from OpenStreetMap, and widens the search to 5 km, 10 km, then 25 km, when there are none. Results are sorted by straight-line distance and carry the OpenStreetMap attribution. Open any place in Apple Maps, Google Maps or Waze.
 
 </td>
 </tr>
@@ -134,7 +134,7 @@ Nearby results are © OpenStreetMap contributors, available under the [Open Data
 | When | What is sent | Where |
 | --- | --- | --- |
 | Automatic location in Malaysia | Your exact coordinates, to look up your prayer zone | Mihrab backend, which passes them to Waktu Solat |
-| Nearby search | Your coordinates, once per search | Mihrab backend, which asks Overpass with the position rounded to three decimal places (about 100 m). If nothing is found it widens the radius and queries Overpass again, up to three times per search (5, 10, then 25 km). Distances are measured from your exact position, which is not stored. |
+| Nearby search | Your coordinates, once per search | Mihrab backend, which asks Overpass with the position rounded to three decimal places (about 100 m). If nothing is found it widens the radius and queries Overpass again, so one search can make up to four queries (3, 5, 10, then 25 km). Distances are measured from your exact position, which is not stored. |
 | Downloading a timetable | The country, zone and year | Mihrab backend, which asks Waktu Solat or MUIS |
 | Calculated Hijri dates | The month and year | Mihrab backend, which asks AlAdhan |
 
@@ -166,7 +166,7 @@ Open `backend/.env` and replace `change_me` with a password of your own. Use the
 
 ```bash
 # Start PostgreSQL (127.0.0.1:5433).
-docker compose up -d postgres
+docker compose --env-file backend/.env up -d postgres
 
 # Install the exact locked dependencies and create the database tables.
 cd backend
@@ -182,8 +182,9 @@ Check it with `curl http://127.0.0.1:8010/api/v1/health`. The readiness check at
 **Or run the backend in Docker too**
 
 ```bash
-docker compose --profile fullstack up -d --build
-docker compose exec backend alembic upgrade head
+# From the repository root.
+docker compose --env-file backend/.env --profile fullstack up -d --build
+docker compose --env-file backend/.env exec backend alembic upgrade head
 ```
 
 The API is then on `http://127.0.0.1:8011`.

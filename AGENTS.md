@@ -32,5 +32,12 @@ Tests are written alongside each feature. Review relevant unit, widget, integrat
 
 For each major module review, report scope, architecture assessment, findings ordered by severity with file/line references, root causes, recommended corrections, security/privacy, performance, test results and remaining risks. Severity: Critical (data loss/security/essential correctness), High (major functional/architectural defect), Medium (reliability/maintainability/performance), Low (minor improvement). Verdict: PASS, PASS WITH RECOMMENDATIONS, or CHANGES REQUIRED. State untested areas explicitly.
 
+## Code Review Rules
+These rules apply to Codex pull request reviews. For every actionable finding, post one inline comment on the affected lines. Do not combine findings or repeat one. Start with the severity (Critical, High, Medium or Low, as defined above) and a short title, then use these three sections:
+
+1. **Cause and summary** — what breaks, why, and when it happens.
+2. **Problematic code** — the smallest relevant snippet, with its file and line references. Replace secrets and personal data, such as tokens, email addresses and precise coordinates, with `[REDACTED]`.
+3. **Suggested code** — the smallest safe replacement. Use a GitHub `suggestion` block when it fits the selected lines; otherwise use a normal code block. If there is not enough context for a safe patch, do not guess: state what needs checking.
+
 ## Completion gate
 Codex implements one major functional module end-to-end at a time and adds backend work only where required. Run automated verification and internal code review after every module. Resolve critical and high findings, pass applicable tests, update the handoff, and validate native behavior where required. Continue automatically when these gates pass. Ordinary implementation does not require intermediate owner approval. Amal performs final manual UAT after the remaining V1 implementation is complete and retains release approval.
